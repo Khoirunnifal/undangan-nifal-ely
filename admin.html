@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Nifal & Ely Wedding</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  LOGIN PAGE                                                     -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="login-page">
+  <div class="login-box">
+    <div class="login-logo">💍</div>
+    <h1 class="login-title">Nifal &amp; Ely</h1>
+    <p class="login-sub">Dashboard Pernikahan</p>
+    <div class="login-badge">Admin Area</div>
+
+    <div class="login-error" id="login-error">
+      ❌ Username atau password salah. Coba lagi.
+    </div>
+
+    <form id="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="login-username">Username</label>
+        <input type="text" id="login-username" class="form-input-admin" placeholder="admin" required autocomplete="username" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="login-password">Password</label>
+        <input type="password" id="login-password" class="form-input-admin" placeholder="••••••••" required autocomplete="current-password" />
+      </div>
+      <button type="submit" class="btn-login" id="btn-login">🔐 Masuk ke Dashboard</button>
+    </form>
+
+    <div class="login-hint">
+      <strong>Login Default:</strong><br>
+      Username: <code>admin</code> &nbsp;|&nbsp; Password: <code>nifal&amp;ely2027</code><br>
+      <span style="color:#aaa;font-size:0.7rem;">(Ubah password di menu Pengaturan Akun)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  DASHBOARD PAGE                                                 -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="dashboard-page">
+
+  <!-- Sidebar Overlay (mobile) -->
+  <div id="sidebar-overlay" onclick="closeSidebar()"></div>
+
+  <!-- ── Sidebar ──────────────────────────────────────────────── -->
+  <nav id="sidebar" aria-label="Navigasi Admin">
+    <div class="sidebar-brand">
+      <div class="sidebar-logo">💍</div>
+      <div class="sidebar-title">Nifal &amp; Ely</div>
+      <div class="sidebar-sub">3 APRIL 2027</div>
+    </div>
+
+    <div class="sidebar-nav">
+      <div class="nav-section-label">Utama</div>
+      <div class="sidebar-item active" id="nav-overview" onclick="showPanel('overview')" data-panel="overview" tabindex="0" role="button">
+        <span class="item-icon">📊</span> Dasbor Utama
+      </div>
+
+      <div class="nav-section-label">Manajemen</div>
+      <div class="sidebar-item" id="nav-budget" onclick="showPanel('budget')" data-panel="budget" tabindex="0" role="button">
+        <span class="item-icon">💰</span> Anggaran
+      </div>
+      <div class="sidebar-item" id="nav-guests" onclick="showPanel('guests')" data-panel="guests" tabindex="0" role="button">
+        <span class="item-icon">👥</span> Tamu &amp; RSVP
+      </div>
+
+      <div class="nav-section-label">Konten</div>
+      <div class="sidebar-item" id="nav-cms" onclick="showPanel('cms')" data-panel="cms" tabindex="0" role="button">
+        <span class="item-icon">✏️</span> Edit Undangan
+      </div>
+
+      <div class="nav-section-label">Akun</div>
+      <div class="sidebar-item" id="nav-settings" onclick="showPanel('settings')" data-panel="settings" tabindex="0" role="button">
+        <span class="item-icon">⚙️</span> Pengaturan Akun
+      </div>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="index.html" target="_blank" class="btn btn-outline btn-sm" style="display:flex;align-items:center;gap:.4rem;margin-bottom:.5rem;border-radius:8px;justify-content:center;text-decoration:none;">
+        👁️ Lihat Undangan
+      </a>
+      <button class="btn-logout" id="btn-logout" onclick="handleLogout()">
+        🚪 Keluar (Logout)
+      </button>
+    </div>
+  </nav>
+
+  <!-- ── Main Area ─────────────────────────────────────────────── -->
+  <div id="main-area">
+
+    <!-- Header -->
+    <header id="dash-header">
+      <button class="btn-menu-toggle" id="btn-menu-toggle" onclick="toggleSidebar()" aria-label="Toggle Menu">☰</button>
+      <h1 class="dash-page-title" id="dash-page-title">Dasbor Utama</h1>
+      <div style="font-size:0.8rem;color:var(--text-light);" id="header-countdown-mini"></div>
+    </header>
+
+    <div id="dash-content">
+
+      <!-- ══ PANEL: OVERVIEW ══════════════════════════════════════ -->
+      <div class="dash-panel active" id="panel-overview">
+
+        <div class="stat-grid">
+          <div class="stat-card gold">
+            <div class="stat-icon">⏳</div>
+            <div class="stat-num" id="stat-days">-</div>
+            <div class="stat-label">Hari Menuju Pernikahan</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">👥</div>
+            <div class="stat-num" id="stat-total-guests">0</div>
+            <div class="stat-label">Total Tamu Terdaftar</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">✅</div>
+            <div class="stat-num" id="stat-hadir">0</div>
+            <div class="stat-label">Konfirmasi Hadir</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon">💰</div>
+            <div class="stat-num" id="stat-budget-remain">-</div>
+            <div class="stat-label">Sisa Anggaran</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr;gap:1.5rem;">
+
+          <!-- Budget Pie -->
+          <div class="card">
+            <div class="card-title">📊 Ringkasan Anggaran</div>
+            <div class="chart-wrap">
+              <div class="chart-canvas-wrap">
+                <canvas id="budget-pie" width="200" height="200"></canvas>
+              </div>
+              <div class="chart-legend" id="budget-legend"></div>
+            </div>
+            <div style="text-align:center;margin-top:1rem;">
+              <span style="font-size:0.8rem;color:var(--text-light);">Total Anggaran: </span>
+              <strong id="overview-total-budget" style="color:var(--espresso);">-</strong>
+              <span style="margin:0 0.5rem;color:var(--text-light);">|</span>
+              <span style="font-size:0.8rem;color:var(--text-light);">Terpakai: </span>
+              <strong id="overview-used-budget" style="color:var(--gold-dark);">-</strong>
+            </div>
+          </div>
+
+          <!-- RSVP Summary -->
+          <div class="card">
+            <div class="card-title">💌 Ringkasan RSVP</div>
+            <div id="rsvp-summary-bars"></div>
+            <div style="margin-top:1rem;">
+              <div class="table-wrap">
+                <table id="recent-rsvp-table">
+                  <thead>
+                    <tr>
+                      <th>Nama</th>
+                      <th>Status</th>
+                      <th>Jumlah</th>
+                      <th>Ucapan</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recent-rsvp-body">
+                    <tr><td colspan="4" style="text-align:center;color:var(--text-light);padding:1.5rem;">Belum ada data RSVP</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ══ PANEL: BUDGET ════════════════════════════════════════ -->
+      <div class="dash-panel" id="panel-budget">
+
+        <!-- Total Budget Setting -->
+        <div class="card">
+          <div class="card-title">💰 Total Anggaran Pernikahan</div>
+          <div style="display:flex;gap:0.75rem;align-items:flex-end;flex-wrap:wrap;">
+            <div style="flex:1;min-width:200px;">
+              <label class="field-label" for="total-budget-input">Total Anggaran (Rp)</label>
+              <input type="number" id="total-budget-input" class="field-input" placeholder="50000000" />
+            </div>
+            <button class="btn btn-primary" onclick="saveTotalBudget()">💾 Simpan</button>
+          </div>
+        </div>
+
+        <!-- Add Expense -->
+        <div class="card">
+          <div class="card-title">➕ Tambah Pengeluaran</div>
+          <form id="budget-form" novalidate>
+            <div class="form-grid form-grid-2">
+              <div>
+                <label class="field-label" for="bf-vendor">Nama Vendor / Keterangan</label>
+                <input type="text" id="bf-vendor" class="field-input" placeholder="Fotografer, Catering, dll." required />
+              </div>
+              <div>
+                <label class="field-label" for="bf-category">Kategori</label>
+                <select id="bf-category" class="field-select">
+                  <option value="Venue">🏛️ Venue</option>
+                  <option value="Katering">🍽️ Katering</option>
+                  <option value="Fotografer">📸 Fotografer</option>
+                  <option value="Dekorasi">🌸 Dekorasi</option>
+                  <option value="Busana">👗 Busana</option>
+                  <option value="Hiburan">🎵 Hiburan</option>
+                  <option value="Undangan">💌 Undangan</option>
+                  <option value="Lainnya">📦 Lainnya</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="bf-amount">Jumlah Biaya (Rp)</label>
+                <input type="number" id="bf-amount" class="field-input" placeholder="5000000" required />
+              </div>
+              <div>
+                <label class="field-label" for="bf-paid">Status Pembayaran</label>
+                <select id="bf-paid" class="field-select">
+                  <option value="false">⏳ Belum Lunas</option>
+                  <option value="true">✅ Lunas</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top:0.75rem;">
+              <label class="field-label" for="bf-note">Catatan (Opsional)</label>
+              <input type="text" id="bf-note" class="field-input" placeholder="DP 50%, sisa bayar H-7, dll." />
+            </div>
+            <div style="margin-top:1rem;">
+              <button type="submit" class="btn btn-primary">➕ Tambah Pengeluaran</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Budget Progress by Category -->
+        <div class="card">
+          <div class="card-title">📊 Progres per Kategori</div>
+          <div id="budget-progress"></div>
+        </div>
+
+        <!-- Expense Table -->
+        <div class="card">
+          <div class="card-title">📋 Daftar Pengeluaran</div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+            <input type="text" id="budget-search" class="field-input" placeholder="🔍 Cari vendor..." style="max-width:240px;" />
+            <button class="btn btn-outline btn-sm" onclick="exportBudgetCSV()">📥 Export CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Vendor / Keterangan</th>
+                  <th>Kategori</th>
+                  <th>Jumlah</th>
+                  <th>Status</th>
+                  <th>Catatan</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="budget-table-body">
+                <tr><td colspan="6" style="text-align:center;color:var(--text-light);padding:1.5rem;">Belum ada data pengeluaran</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="margin-top:1rem;padding-top:1rem;border-top:1px solid var(--cream-dark);display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;">
+            <span style="font-size:0.85rem;color:var(--text-light);">Total Pengeluaran:</span>
+            <strong id="budget-total-spend" style="color:var(--espresso);">Rp 0</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PANEL: GUESTS ════════════════════════════════════════ -->
+      <div class="dash-panel" id="panel-guests">
+
+        <!-- Tab Bar -->
+        <div class="tab-bar">
+          <button class="tab-btn active" id="tab-link-btn" onclick="switchGuestTab('link')">🔗 Buat Link Undangan</button>
+          <button class="tab-btn" id="tab-list-btn" onclick="switchGuestTab('list')">📋 Daftar Tamu</button>
+        </div>
+
+        <!-- Tab: Link Generator -->
+        <div id="tab-link" class="card">
+          <div class="card-title">🔗 Generator Link Undangan Personal</div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:1.25rem;line-height:1.6;">
+            Buat link undangan personal untuk setiap tamu. Link akan menampilkan nama tamu di halaman sampul undangan.
+          </p>
+          <div>
+            <label class="field-label" for="guest-link-name">Nama Tamu</label>
+            <input type="text" id="guest-link-name" class="field-input" placeholder="Contoh: Bapak & Ibu Santoso" />
+          </div>
+          <button class="btn btn-primary" style="margin-top:0.75rem;" onclick="generateLink()">🔗 Generate Link</button>
+
+          <div class="link-output" id="link-output"></div>
+          <div class="link-actions" id="link-actions" style="display:none;">
+            <button class="btn btn-outline btn-sm" onclick="copyGeneratedLink()">📋 Salin Link</button>
+            <a id="link-wa-btn" href="#" target="_blank" class="btn btn-primary btn-sm" style="text-decoration:none;">
+              💬 Bagikan via WhatsApp
+            </a>
+            <button class="btn btn-outline btn-sm" onclick="openGeneratedLink()">👁️ Preview</button>
+          </div>
+        </div>
+
+        <!-- Tab: Guest List -->
+        <div id="tab-list" style="display:none;">
+          <div class="card">
+            <div class="card-title">👥 Daftar Tamu &amp; RSVP</div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;flex-wrap:wrap;gap:0.5rem;">
+              <input type="text" id="guest-search" class="field-input" placeholder="🔍 Cari nama tamu..." style="max-width:240px;" oninput="renderGuestTable()" />
+              <div style="display:flex;gap:0.5rem;">
+                <button class="btn btn-outline btn-sm" onclick="exportGuestCSV()">📥 Export CSV</button>
+              </div>
+            </div>
+
+            <!-- RSVP Stats -->
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;margin-bottom:1.25rem;">
+              <span class="badge badge-green" id="guest-stat-hadir">✅ Hadir: 0</span>
+              <span class="badge badge-red" id="guest-stat-tidak">❌ Tidak: 0</span>
+              <span class="badge badge-yellow" id="guest-stat-belum">⏳ Belum: 0</span>
+              <span class="badge badge-blue" id="guest-stat-total">👥 Total: 0 tamu (0 orang)</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Nama Tamu</th>
+                    <th>Status</th>
+                    <th>Jumlah</th>
+                    <th>Ucapan</th>
+                    <th>Tanggal</th>
+                    <th>Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="guest-table-body">
+                  <tr><td colspan="7" style="text-align:center;color:var(--text-light);padding:1.5rem;">Belum ada data tamu</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ══ PANEL: CMS ═══════════════════════════════════════════ -->
+      <div class="dash-panel" id="panel-cms">
+
+        <!-- Couple Info -->
+        <div class="card">
+          <div class="card-title">💑 Data Mempelai</div>
+          <div style="display:grid;grid-template-columns:1fr;gap:1.5rem;">
+
+            <div>
+              <p style="font-weight:700;color:var(--espresso);margin-bottom:1rem;font-size:0.9rem;">🤵 Mempelai Pria</p>
+              <div class="form-grid form-grid-2">
+                <div><label class="field-label" for="cms-groom-name">Nama Panggilan</label><input type="text" id="cms-groom-name" class="field-input" /></div>
+                <div><label class="field-label" for="cms-groom-full">Nama Lengkap</label><input type="text" id="cms-groom-full" class="field-input" /></div>
+                <div><label class="field-label" for="cms-groom-father">Nama Ayah</label><input type="text" id="cms-groom-father" class="field-input" /></div>
+                <div><label class="field-label" for="cms-groom-mother">Nama Ibu</label><input type="text" id="cms-groom-mother" class="field-input" /></div>
+              </div>
+            </div>
+
+            <div>
+              <p style="font-weight:700;color:var(--espresso);margin-bottom:1rem;font-size:0.9rem;">👰 Mempelai Wanita</p>
+              <div class="form-grid form-grid-2">
+                <div><label class="field-label" for="cms-bride-name">Nama Panggilan</label><input type="text" id="cms-bride-name" class="field-input" /></div>
+                <div><label class="field-label" for="cms-bride-full">Nama Lengkap</label><input type="text" id="cms-bride-full" class="field-input" /></div>
+                <div><label class="field-label" for="cms-bride-father">Nama Ayah</label><input type="text" id="cms-bride-father" class="field-input" /></div>
+                <div><label class="field-label" for="cms-bride-mother">Nama Ibu</label><input type="text" id="cms-bride-mother" class="field-input" /></div>
+              </div>
+            </div>
+
+          </div>
+          <div style="margin-top:1rem;">
+            <label class="field-label" for="cms-love-story">Cerita Cinta</label>
+            <textarea id="cms-love-story" class="field-textarea" rows="3"></textarea>
+          </div>
+        </div>
+
+        <!-- Akad & Resepsi -->
+        <div class="card">
+          <div class="card-title">📅 Jadwal Pernikahan</div>
+          <div style="display:grid;grid-template-columns:1fr;gap:1.5rem;">
+
+            <div>
+              <p style="font-weight:700;color:var(--espresso);margin-bottom:1rem;font-size:0.9rem;">🕌 Akad Nikah</p>
+              <div class="form-grid form-grid-2">
+                <div><label class="field-label" for="cms-akad-date">Tanggal</label><input type="date" id="cms-akad-date" class="field-input" /></div>
+                <div><label class="field-label" for="cms-akad-time">Jam Mulai</label><input type="time" id="cms-akad-time" class="field-input" /></div>
+                <div><label class="field-label" for="cms-akad-end">Jam Selesai</label><input type="time" id="cms-akad-end" class="field-input" /></div>
+                <div><label class="field-label" for="cms-akad-venue">Nama Gedung/Tempat</label><input type="text" id="cms-akad-venue" class="field-input" /></div>
+              </div>
+              <div style="margin-top:0.75rem;"><label class="field-label" for="cms-akad-address">Alamat Lengkap</label><input type="text" id="cms-akad-address" class="field-input" /></div>
+              <div style="margin-top:0.75rem;"><label class="field-label" for="cms-akad-maps">Link Google Maps</label><input type="url" id="cms-akad-maps" class="field-input" placeholder="https://maps.google.com/..." /></div>
+            </div>
+
+            <div>
+              <p style="font-weight:700;color:var(--espresso);margin-bottom:1rem;font-size:0.9rem;">💐 Resepsi Pernikahan</p>
+              <div class="form-grid form-grid-2">
+                <div><label class="field-label" for="cms-resepsi-date">Tanggal</label><input type="date" id="cms-resepsi-date" class="field-input" /></div>
+                <div><label class="field-label" for="cms-resepsi-time">Jam Mulai</label><input type="time" id="cms-resepsi-time" class="field-input" /></div>
+                <div><label class="field-label" for="cms-resepsi-end">Jam Selesai</label><input type="time" id="cms-resepsi-end" class="field-input" /></div>
+                <div><label class="field-label" for="cms-resepsi-venue">Nama Gedung/Tempat</label><input type="text" id="cms-resepsi-venue" class="field-input" /></div>
+              </div>
+              <div style="margin-top:0.75rem;"><label class="field-label" for="cms-resepsi-address">Alamat Lengkap</label><input type="text" id="cms-resepsi-address" class="field-input" /></div>
+              <div style="margin-top:0.75rem;"><label class="field-label" for="cms-resepsi-maps">Link Google Maps</label><input type="url" id="cms-resepsi-maps" class="field-input" placeholder="https://maps.google.com/..." /></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Gift Info -->
+        <div class="card">
+          <div class="card-title">🎁 Informasi Amplop Digital</div>
+          <div class="form-grid form-grid-2">
+            <div><label class="field-label" for="cms-bank">Nama Bank</label><input type="text" id="cms-bank" class="field-input" placeholder="BCA, BNI, dll." /></div>
+            <div><label class="field-label" for="cms-account-num">Nomor Rekening</label><input type="text" id="cms-account-num" class="field-input" /></div>
+            <div><label class="field-label" for="cms-account-name">Atas Nama</label><input type="text" id="cms-account-name" class="field-input" /></div>
+            <div><label class="field-label" for="cms-qris-note">Keterangan QRIS</label><input type="text" id="cms-qris-note" class="field-input" /></div>
+          </div>
+        </div>
+
+        <div>
+          <button class="btn btn-primary" onclick="saveCMS()" style="padding:0.85rem 2.5rem;">
+            💾 Simpan Semua Perubahan
+          </button>
+        </div>
+      </div>
+
+      <!-- ══ PANEL: SETTINGS ══════════════════════════════════════ -->
+      <div class="dash-panel" id="panel-settings">
+        <div class="card" style="max-width:480px;">
+          <div class="card-title">🔐 Ganti Password Admin</div>
+          <form id="change-pass-form" novalidate>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="field-label" for="old-password">Password Lama</label>
+              <input type="password" id="old-password" class="field-input" placeholder="••••••••" autocomplete="current-password" />
+            </div>
+            <div class="form-group" style="margin-bottom:1rem;">
+              <label class="field-label" for="new-password">Password Baru</label>
+              <input type="password" id="new-password" class="field-input" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <div class="form-group" style="margin-bottom:1.25rem;">
+              <label class="field-label" for="confirm-password">Konfirmasi Password Baru</label>
+              <input type="password" id="confirm-password" class="field-input" placeholder="••••••••" autocomplete="new-password" />
+            </div>
+            <button type="submit" class="btn btn-primary">🔑 Ganti Password</button>
+          </form>
+        </div>
+
+        <div class="card" style="max-width:480px;">
+          <div class="card-title">🗑️ Zona Berbahaya</div>
+          <p style="font-size:0.85rem;color:var(--text-light);margin-bottom:1rem;line-height:1.6;">
+            Tindakan berikut bersifat permanen dan tidak dapat dibatalkan. Harap hati-hati.
+          </p>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;">
+            <button class="btn btn-danger" onclick="confirmResetGuests()">🗑️ Hapus Semua Data RSVP</button>
+            <button class="btn btn-danger" onclick="confirmResetBudget()">🗑️ Hapus Semua Data Anggaran</button>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /#dash-content -->
+  </div><!-- /#main-area -->
+</div><!-- /#dashboard-page -->
+
+<!-- ─── Toast Container ───────────────────────────────────────────── -->
+<div id="admin-toast" aria-live="polite"></div>
+
+<script src="js/db.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

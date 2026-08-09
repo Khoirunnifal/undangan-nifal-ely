@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Undangan Pernikahan Nifal & Ely — 3 April 2027</title>
+  <meta name="description" content="Dengan penuh kebahagiaan, kami mengundang Anda untuk hadir dan menjadi bagian dari momen sakral pernikahan Nifal & Ely pada 3 April 2027." />
+  <meta property="og:title" content="Undangan Pernikahan Nifal & Ely" />
+  <meta property="og:description" content="Kami mengundang Anda untuk hadir di hari bahagia kami, 3 April 2027." />
+  <meta property="og:type" content="website" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="css/invitation.css" />
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  COVER SCREEN                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<div id="cover-screen" role="dialog" aria-modal="true" aria-label="Sampul Undangan">
+  <div class="cover-bg" aria-hidden="true"></div>
+  <div class="cover-petals" id="petals-container" aria-hidden="true"></div>
+
+  <div class="cover-content">
+    <p class="cover-to">Kepada Yth.</p>
+    <p class="cover-guest" id="cover-guest-name">Tamu Undangan</p>
+
+    <div class="gold-divider" style="margin:1rem auto;"></div>
+
+    <p class="cover-names">Nifal <span style="color:var(--gold-light)">&</span> Ely</p>
+    <p class="cover-date-tag">3 April 2027 · Tangerang Selatan</p>
+
+    <p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-bottom:2rem;line-height:1.6;">
+      Kami mengundang Anda untuk hadir<br>dan menjadi saksi di hari bahagia kami.
+    </p>
+
+    <button id="btn-open-invitation" class="btn-open" aria-label="Buka Undangan">
+      💌 &nbsp;Buka Undangan
+    </button>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<!--  MAIN CONTENT                                                   -->
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<main id="main-content" role="main">
+
+  <!-- ── SECTION 1: HOME ──────────────────────────────────────── -->
+  <section id="sec-home" class="section" aria-label="Beranda">
+    <div class="hero-bg" aria-hidden="true"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="hero-content reveal">
+      <p class="hero-script">Bismillahirrahmanirrahim</p>
+      <div class="gold-divider" style="margin:0.75rem auto;opacity:0.6;"></div>
+      <h1 class="hero-names">Nifal <span class="hero-ampersand">&</span> Ely</h1>
+      <p class="hero-subtitle">Menikah — 3 April 2027</p>
+      <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;max-width:300px;margin:0 auto;line-height:1.8;font-style:italic;">
+        "Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu isteri-isteri dari jenismu sendiri..."<br>
+        <span style="font-size:0.75rem;color:var(--gold-light);">— QS. Ar-Rum: 21</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ── SECTION 2: PROFILE ────────────────────────────────────── -->
+  <section id="sec-profile" class="section" aria-label="Profil Mempelai">
+    <div style="text-align:center;">
+      <span class="section-tag reveal">Mempelai</span>
+      <h2 class="section-title reveal reveal-delay-1">Dua Jiwa, <em>Satu Hati</em></h2>
+      <div class="gold-divider reveal reveal-delay-2"></div>
+    </div>
+
+    <div class="profile-grid">
+      <!-- Groom -->
+      <div class="profile-card reveal reveal-delay-1" id="profile-groom">
+        <img src="assets/couple-profile.png" alt="Foto Nifal — Mempelai Pria" class="profile-photo" id="groom-photo" style="object-position: left top;" />
+        <p class="profile-role">Mempelai Pria</p>
+        <h3 class="profile-name" id="groom-name">Nifal</h3>
+        <p class="profile-full" id="groom-fullname">Khoirunnifal, S.Kom</p>
+        <div class="profile-parents" id="groom-parents">
+          <span>Putra dari:</span>
+          <span>Bapak Ahmad & Ibu Siti</span>
+        </div>
+      </div>
+
+      <!-- Bride -->
+      <div class="profile-card reveal reveal-delay-2" id="profile-bride">
+        <img src="assets/couple-profile.png" alt="Foto Ely — Mempelai Wanita" class="profile-photo" id="bride-photo" style="object-position: right top;" />
+        <p class="profile-role">Mempelai Wanita</p>
+        <h3 class="profile-name" id="bride-name">Ely</h3>
+        <p class="profile-full" id="bride-fullname">Ely Rahmawati, S.Pd</p>
+        <div class="profile-parents" id="bride-parents">
+          <span>Putri dari:</span>
+          <span>Bapak Wahyu & Ibu Dewi</span>
+        </div>
+      </div>
+    </div>
+
+    <img src="assets/floral-divider.png" alt="" class="floral-divider reveal" aria-hidden="true" />
+
+    <div class="love-story-box reveal">
+      <p class="love-story-text" id="love-story-text">
+        Perjalanan cinta kami dimulai dari sebuah pertemuan tak terduga yang terasa seperti takdir.
+        Setiap hari yang kami lalui bersama adalah halaman baru dari kisah yang indah ini.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── SECTION 3: JADWAL ──────────────────────────────────────── -->
+  <section id="sec-jadwal" class="section" aria-label="Jadwal dan Lokasi">
+    <div style="text-align:center;">
+      <span class="section-tag reveal">Save The Date</span>
+      <h2 class="section-title reveal reveal-delay-1">Jadwal &amp; <em>Lokasi</em></h2>
+      <div class="gold-divider reveal reveal-delay-2"></div>
+    </div>
+
+    <div class="event-cards">
+      <!-- Akad -->
+      <div class="event-card reveal reveal-delay-1" id="event-akad">
+        <div class="event-icon" aria-hidden="true">🕌</div>
+        <p class="event-type">Akad Nikah</p>
+        <h3 class="event-title">Sabtu, 3 April 2027</h3>
+        <div class="event-detail">
+          <span class="icon">🕐</span>
+          <span id="akad-time">08:00 — 10:00 WIB</span>
+        </div>
+        <div class="event-detail">
+          <span class="icon">🏛️</span>
+          <span id="akad-venue">Masjid Al-Hikmah</span>
+        </div>
+        <div class="event-detail">
+          <span class="icon">📍</span>
+          <span id="akad-address">Jl. Raya Serpong No. 1, Tangerang Selatan</span>
+        </div>
+        <div class="event-actions">
+          <a href="https://maps.google.com" id="akad-maps-btn" target="_blank" rel="noopener" class="btn-maps">🗺️ Google Maps</a>
+          <button class="btn-calendar" id="btn-cal-akad" onclick="addToCalendar('akad')">📅 Kalender</button>
+        </div>
+      </div>
+
+      <!-- Resepsi -->
+      <div class="event-card reveal reveal-delay-2" id="event-resepsi">
+        <div class="event-icon" aria-hidden="true">💐</div>
+        <p class="event-type">Resepsi Pernikahan</p>
+        <h3 class="event-title">Sabtu, 3 April 2027</h3>
+        <div class="event-detail">
+          <span class="icon">🕐</span>
+          <span id="resepsi-time">11:00 — 15:00 WIB</span>
+        </div>
+        <div class="event-detail">
+          <span class="icon">🏰</span>
+          <span id="resepsi-venue">Gedung Serbaguna Serpong</span>
+        </div>
+        <div class="event-detail">
+          <span class="icon">📍</span>
+          <span id="resepsi-address">Jl. Raya Serpong No. 10, Tangerang Selatan</span>
+        </div>
+        <div class="event-actions">
+          <a href="https://maps.google.com" id="resepsi-maps-btn" target="_blank" rel="noopener" class="btn-maps">🗺️ Google Maps</a>
+          <button class="btn-calendar" id="btn-cal-resepsi" onclick="addToCalendar('resepsi')">📅 Kalender</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Countdown -->
+    <div class="countdown-wrap reveal">
+      <p class="countdown-title">⏳ Menuju Hari Istimewa</p>
+      <div class="countdown-grid">
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-days">000</span>
+          <span class="countdown-lbl">Hari</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-hours">00</span>
+          <span class="countdown-lbl">Jam</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-minutes">00</span>
+          <span class="countdown-lbl">Menit</span>
+        </div>
+        <div class="countdown-box">
+          <span class="countdown-num" id="cd-seconds">00</span>
+          <span class="countdown-lbl">Detik</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── SECTION 4: RSVP ───────────────────────────────────────── -->
+  <section id="sec-rsvp" class="section" aria-label="RSVP dan Ucapan">
+    <div style="text-align:center;">
+      <span class="section-tag reveal">RSVP</span>
+      <h2 class="section-title reveal reveal-delay-1">Konfirmasi &amp; <em>Ucapan</em></h2>
+      <div class="gold-divider reveal reveal-delay-2"></div>
+      <p style="color:var(--text-light);font-size:0.88rem;margin-bottom:0.5rem;" class="reveal reveal-delay-3">
+        Mohon konfirmasi kehadiran Anda paling lambat <strong>20 Maret 2027</strong>
+      </p>
+    </div>
+
+    <form class="rsvp-form reveal" id="rsvp-form" novalidate aria-label="Formulir RSVP">
+      <div class="form-group">
+        <label class="form-label" for="rsvp-name">Nama Lengkap</label>
+        <input type="text" id="rsvp-name" class="form-input" placeholder="Masukkan nama Anda" required autocomplete="name" />
+      </div>
+
+      <div class="form-group">
+        <label class="form-label">Konfirmasi Kehadiran</label>
+        <div class="rsvp-options">
+          <label class="rsvp-option" id="opt-hadir" for="opt-hadir-input">
+            <input type="radio" name="rsvp-status" id="opt-hadir-input" value="hadir" />
+            ✅ &nbsp;Insya Allah Hadir
+          </label>
+          <label class="rsvp-option" id="opt-tidak" for="opt-tidak-input">
+            <input type="radio" name="rsvp-status" id="opt-tidak-input" value="tidak" />
+            ❌ &nbsp;Mohon Maaf, Berhalangan
+          </label>
+        </div>
+      </div>
+
+      <div class="form-group" id="count-group">
+        <label class="form-label" for="rsvp-count">Jumlah Tamu yang Hadir</label>
+        <select id="rsvp-count" class="form-select">
+          <option value="1">1 orang</option>
+          <option value="2">2 orang</option>
+          <option value="3">3 orang</option>
+          <option value="4">4 orang</option>
+          <option value="5">5 orang</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="rsvp-message">Ucapan &amp; Doa</label>
+        <textarea id="rsvp-message" class="form-textarea" placeholder="Tulis doa dan ucapan terbaik Anda untuk kedua mempelai..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit" id="rsvp-submit-btn">
+        💌 Kirim Konfirmasi
+      </button>
+    </form>
+
+    <!-- Messages Feed -->
+    <h3 class="messages-title reveal">💬 Ucapan & Doa Tamu</h3>
+    <div class="messages-feed" id="messages-feed" aria-label="Daftar Ucapan Tamu" aria-live="polite">
+      <!-- Populated by JS -->
+    </div>
+  </section>
+
+  <!-- ── SECTION 5: GIFT ───────────────────────────────────────── -->
+  <section id="sec-gift" class="section" aria-label="Hadiah Pernikahan">
+    <div style="text-align:center;">
+      <span class="section-tag reveal">Wedding Gift</span>
+      <h2 class="section-title reveal reveal-delay-1">Amplop <em>Digital</em></h2>
+      <div class="gold-divider reveal reveal-delay-2"></div>
+    </div>
+
+    <p class="gift-intro reveal reveal-delay-3">
+      Doa dan kehadiran Anda adalah hadiah terbesar bagi kami. Namun jika Anda ingin memberikan tanda kasih,
+      Anda dapat menggunakan salah satu cara berikut. Terima kasih atas kebaikan hati Anda. 🙏
+    </p>
+
+    <!-- QRIS Card -->
+    <div class="gift-card reveal">
+      <p class="gift-card-title">📲 Scan QRIS</p>
+      <div class="qris-box" aria-label="QRIS Placeholder">
+        <span>📱</span>
+        <span style="font-size:0.75rem;color:var(--text-light);text-align:center;padding:0 1rem;" id="qris-note">
+          QRIS akan ditampilkan setelah dikonfigurasi oleh admin
+        </span>
+      </div>
+      <p class="qris-label">Didukung semua e-wallet & m-banking</p>
+    </div>
+
+    <!-- Rekening Card -->
+    <div class="gift-card reveal reveal-delay-1">
+      <p class="gift-card-title">🏦 Transfer Rekening</p>
+
+      <div class="rekening-row" id="rekening-row">
+        <div class="rekening-info">
+          <p class="bank" id="gift-bank">BCA</p>
+          <p class="number" id="gift-number">1234567890</p>
+          <p class="name" id="gift-name">a.n. Khoirunnifal</p>
+        </div>
+        <button class="btn-copy" id="btn-copy-rekening" onclick="copyRekening()" aria-label="Salin nomor rekening">
+          📋 Salin
+        </button>
+      </div>
+    </div>
+
+    <img src="assets/floral-divider.png" alt="" class="floral-divider reveal" aria-hidden="true" />
+
+    <div class="love-story-box reveal" style="margin-top:0;">
+      <p class="love-story-text">
+        Atas segala kasih sayang dan doa yang diberikan,<br>
+        kami haturkan terima kasih yang sebesar-besarnya. 💛
+      </p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="inv-footer">
+    Dibuat dengan penuh kasih untuk pernikahan <span>Nifal &amp; Ely</span> · 3 April 2027 🌸
+  </footer>
+</main>
+
+<!-- ─── Bottom Navigation ─────────────────────────────────────────── -->
+<nav id="bottom-nav" role="navigation" aria-label="Navigasi Undangan">
+  <div class="nav-item active" data-target="sec-home" id="nav-home" onclick="navTo('sec-home')" tabindex="0" role="button" aria-label="Beranda">
+    <span class="nav-icon">🏠</span>
+    <span class="nav-label">Beranda</span>
+  </div>
+  <div class="nav-item" data-target="sec-profile" id="nav-profile" onclick="navTo('sec-profile')" tabindex="0" role="button" aria-label="Mempelai">
+    <span class="nav-icon">💑</span>
+    <span class="nav-label">Mempelai</span>
+  </div>
+  <div class="nav-item" data-target="sec-jadwal" id="nav-jadwal" onclick="navTo('sec-jadwal')" tabindex="0" role="button" aria-label="Jadwal">
+    <span class="nav-icon">📅</span>
+    <span class="nav-label">Jadwal</span>
+  </div>
+  <div class="nav-item" data-target="sec-rsvp" id="nav-rsvp" onclick="navTo('sec-rsvp')" tabindex="0" role="button" aria-label="RSVP">
+    <span class="nav-icon">💌</span>
+    <span class="nav-label">RSVP</span>
+  </div>
+  <div class="nav-item" data-target="sec-gift" id="nav-gift" onclick="navTo('sec-gift')" tabindex="0" role="button" aria-label="Hadiah">
+    <span class="nav-icon">🎁</span>
+    <span class="nav-label">Hadiah</span>
+  </div>
+</nav>
+
+<!-- ─── Toast ──────────────────────────────────────────────────────── -->
+<div id="toast" class="toast" role="alert" aria-live="polite"></div>
+
+<!-- ─── Confetti Canvas ────────────────────────────────────────────── -->
+<canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+<script src="js/db.js"></script>
+<script src="js/invitation.js"></script>
+</body>
+</html>
